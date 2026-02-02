@@ -4,7 +4,11 @@ export default defineWorkersConfig({
 	test: {
 		poolOptions: {
 			workers: {
-				wrangler: { configPath: './wrangler.jsonc' },
+				main: './src/index.ts',
+				miniflare: {
+					// Don't use service bindings in tests - we mock them
+					serviceBindings: {},
+				},
 			},
 		},
 	},
